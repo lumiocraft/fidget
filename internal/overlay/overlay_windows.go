@@ -19,7 +19,7 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/botyoiu852/lumio-fidget/internal/popit"
+	"github.com/lumiocraft/lumio-fidget/internal/popit"
 )
 
 var (
@@ -127,7 +127,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioFidget"
-	repoURL    = "https://github.com/botyoiu852/lumio-fidget"
+	repoURL    = "https://github.com/lumiocraft/lumio-fidget"
 
 	baseW    = 400.0
 	baseH    = 320.0

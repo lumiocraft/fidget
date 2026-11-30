@@ -68,14 +68,14 @@ No installer, no admin rights, no background service, no account. Use **Quit** i
 
 Most desktop toys are pets that walk around by themselves. Sometimes you just want something to fidget with while you think. Fidget is a pop-it on your desktop: small, quiet, and only reacts when you touch it.
 
-More from Lumio: [PawPal](https://github.com/botyoiu852/lumio-pawpal) (a cat that follows your cursor), [Squish](https://github.com/botyoiu852/lumio-squish) (a blob you can throw), [Perch](https://github.com/botyoiu852/lumio-perch) (a bird on your active window) and [Ripple](https://github.com/botyoiu852/lumio-ripple) (click effects).
+More from Lumio: [PawPal](https://github.com/lumiocraft/lumio-pawpal) (a cat that follows your cursor), [Squish](https://github.com/lumiocraft/lumio-squish) (a blob you can throw), [Perch](https://github.com/lumiocraft/lumio-perch) (a bird on your active window) and [Ripple](https://github.com/lumiocraft/lumio-ripple) (click effects).
 
 ## Build it yourself
 
 You need [Go](https://go.dev/dl/) 1.22 or newer.
 
 ```sh
-git clone https://github.com/botyoiu852/lumio-fidget.git
+git clone https://github.com/lumiocraft/lumio-fidget.git
 cd lumio-fidget
 go test ./...
 GOOS=windows GOARCH=amd64 go build -ldflags "-s -w -H=windowsgui" -o lumio-fidget.exe ./cmd/lumio-fidget

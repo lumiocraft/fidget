@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/botyoiu852/lumio-fidget/internal/popit"
+	"github.com/lumiocraft/lumio-fidget/internal/popit"
 )
 
 var version = "dev"

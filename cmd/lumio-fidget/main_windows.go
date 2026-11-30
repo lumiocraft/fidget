@@ -2,7 +2,7 @@
 
 package main
 
-import "github.com/botyoiu852/lumio-fidget/internal/overlay"
+import "github.com/lumiocraft/lumio-fidget/internal/overlay"
 
 func runOverlay(version string, opts options) error {
 	return overlay.Run(version, overlay.Options{Scale: opts.Scale, Skin: opts.Skin})

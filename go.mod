@@ -1,4 +1,4 @@
-module github.com/botyoiu852/lumio-fidget
+module github.com/lumiocraft/lumio-fidget
 
 go 1.22
 
