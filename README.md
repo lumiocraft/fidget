@@ -5,6 +5,13 @@
 <h1 align="center">Lumio Fidget</h1>
 
 <p align="center">
+[![CI](https://github.com/lumiocraft/lumio-fidget/actions/workflows/ci.yml/badge.svg)](https://github.com/lumiocraft/lumio-fidget/actions/workflows/ci.yml)
+  [![Release](https://img.shields.io/github/v/release/lumiocraft/lumio-fidget)](https://github.com/lumiocraft/lumio-fidget/releases/latest)
+  [![License: MIT](https://img.shields.io/github/license/lumiocraft/lumio-fidget)](LICENSE)
+  ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078d6)
+</p>
+
+<p align="center">
   A pop-it board that lives on your Windows desktop.<br>
   Click bubbles to pop them. Clear the board and it throws confetti and resets.<br>
   One small exe. No Java, no installer, no account, no network.
@@ -48,6 +55,8 @@
 No installer, no admin rights, no background service, no account. Use **Quit** in the tray menu to remove it from the screen, then delete the folder (turn off **Start with Windows** first if you enabled it).
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
+
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-fidget-1.0.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 
