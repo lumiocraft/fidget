@@ -3,18 +3,18 @@ package popit
 import (
 	"image"
 	"image/color"
-	"image/color/palette"
 	"image/draw"
 	"image/gif"
 	"image/png"
+	"sort"
 	"os"
 )
 
 // Frame renders one demo frame of the board on a light desktop.
 func Frame(m *Model, w, h int, cursor *Point) *image.NRGBA {
 	c := NewCanvas(w, h, 3)
-	c.Fill(0, 0, float64(w), float64(h), RGB(0xF1F1F6), func(x, y float64) bool { return true })
-	c.RoundRect(18, 18, float64(w)-18, float64(h)-18, 22, RGB(0xE4E4E4))
+	c.Fill(0, 0, float64(w), float64(h), RGB(0xF5F1E8), func(x, y float64) bool { return true })
+	c.RoundRect(18, 18, float64(w)-18, float64(h)-18, 22, RGB(0xE8E2D5))
 	sub := NewCanvas(w-36, h-36, 3)
 	Draw(sub, Skins[m.Skin], m.Pose(Point{}, 100), 0, 0, 100)
 	blit(c, sub.Downsample(), 18, 18)
@@ -22,6 +22,37 @@ func Frame(m *Model, w, h int, cursor *Point) *image.NRGBA {
 		drawCursor(c, cursor.X, cursor.Y, 14)
 	}
 	return c.Downsample()
+}
+
+// topPalette returns the n most frequent opaque colours across the frames.
+func topPalette(frames []*image.NRGBA, n int) color.Palette {
+	counts := map[color.RGBA]int{}
+	for _, f := range frames {
+		for i := 0; i+3 < len(f.Pix); i += 4 {
+			a := int(f.Pix[i+3])
+			r := uint8(int(f.Pix[i]) * a / 255)
+			g := uint8(int(f.Pix[i+1]) * a / 255)
+			b := uint8(int(f.Pix[i+2]) * a / 255)
+			counts[color.RGBA{r, g, b, 255}]++
+		}
+	}
+	type kv struct {
+		c color.RGBA
+		n int
+	}
+	all := make([]kv, 0, len(counts))
+	for c, k := range counts {
+		all = append(all, kv{c, k})
+	}
+	sort.Slice(all, func(i, j int) bool { return all[i].n > all[j].n })
+	if len(all) > n {
+		all = all[:n]
+	}
+	pal := make(color.Palette, 0, len(all))
+	for _, e := range all {
+		pal = append(pal, e.c)
+	}
+	return pal
 }
 
 // WriteDemoGIF renders the README clip: the board gets popped in order, then
@@ -37,7 +68,7 @@ func WriteDemoGIF(path string, skinIndex int) error {
 	cw, ch := w-36, h-36
 	l := LayoutFor(cw, ch)
 
-	var frames []*image.Paletted
+	var rgbaFrames []*image.NRGBA
 	total := 6.4
 	dt := 1.0 / fps
 	order := []struct{ r, c int }{
@@ -62,10 +93,17 @@ func WriteDemoGIF(path string, skinIndex int) error {
 			next++
 		}
 		m.Update(dt, in)
-		img := Frame(m, w, h, &cursor)
-		pal := image.NewPaletted(img.Bounds(), palette.Plan9)
-		draw.FloydSteinberg.Draw(pal, pal.Bounds(), img, image.Point{})
-		frames = append(frames, pal)
+		rgbaFrames = append(rgbaFrames, Frame(m, w, h, &cursor))
+	}
+
+	// Exact-colour palette: the 255 most frequent real colours across all
+	// frames, so nothing snaps to a colour the renderer never produced.
+	pal := topPalette(rgbaFrames, 255)
+	var frames []*image.Paletted
+	for _, img := range rgbaFrames {
+		p := image.NewPaletted(img.Bounds(), pal)
+		draw.FloydSteinberg.Draw(p, p.Bounds(), img, image.Point{})
+		frames = append(frames, p)
 	}
 
 	fh, err := os.Create(path)
@@ -81,7 +119,7 @@ func WriteDemoGIF(path string, skinIndex int) error {
 		Image:     frames,
 		Delay:     delays,
 		LoopCount: 0,
-		Config:    image.Config{ColorModel: color.Palette(palette.Plan9), Width: w, Height: h},
+		Config:    image.Config{ColorModel: color.Palette(pal), Width: w, Height: h},
 	})
 }
 
@@ -132,7 +170,7 @@ func blit(c *Canvas, img *image.NRGBA, ox, oy int) {
 }
 
 func drawCursor(c *Canvas, x, y, s float64) {
-	outline := RGB(0x1E1B2E).WithA(0.9)
+	outline := RGB(0x1E1A18)
 	white := RGB(0xFFFFFF)
 	pts := []Point{
 		{x, y}, {x, y + s*1.05}, {x + s*0.28, y + s*0.80}, {x + s*0.46, y + s*1.18},

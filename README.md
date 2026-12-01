@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/demo.gif" alt="Lumio Fidget: a pop-it board on the desktop, bubbles pop one by one, then the board clears and resets" width="360">
+  <img src="assets/demo.gif" alt="Lumio Fidget: a cursor pops the pop-it board bubble by bubble, confetti, then the board refills" width="360">
 </p>
 
 <h1 align="center">Lumio Fidget</h1>
@@ -32,7 +32,6 @@
 
 The running window itself, not a mock-up: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
 
-<p align="center"><img src="assets/real-window.png" alt="Real screenshot of lumio-fidget from the Windows CI runner"></p>
 
 ## What it does
 
@@ -42,7 +41,7 @@ The running window itself, not a mock-up: this is the pixel buffer the app hands
 - **Four colour styles and four sizes.** Switch from the tray menu.
 - **Stays calm.** Always on top, never takes focus away from what you are typing in, and does nothing until you click it.
 
-<p align="center"><img src="assets/themes.png" alt="Candy, Matcha, Grape and Mono boards" width="760"></p>
+<p align="center"><img src="assets/themes.png" alt="Candy, Matcha, Spice and Mono boards" width="760"></p>
 
 ## The styles
 
@@ -50,12 +49,12 @@ The running window itself, not a mock-up: this is the pixel buffer the app hands
 |---|---|
 | **Candy** | pink, lilac and mint (default) |
 | **Matcha** | green, cream and clay |
-| **Grape** | violet, plum and periwinkle |
+| **Spice** | coral, amber and clay |
 | **Mono** | quiet greys, for a tidy desktop |
 
 ## Install
 
-1. Open the [latest release](../../releases/latest) and download `lumio-fidget-1.0.0-windows-amd64.zip` (`arm64` for Windows on ARM).
+1. Open the [latest release](../../releases/latest) and download `lumio-fidget-1.0.1-windows-amd64.zip` (`arm64` for Windows on ARM).
 2. Unzip it anywhere and double-click `lumio-fidget.exe`.
 3. The board appears near the bottom left, and a little icon appears in the tray.
 
@@ -63,7 +62,7 @@ No installer, no admin rights, no background service, no account. Use **Quit** i
 
 > Windows SmartScreen may say "Windows protected your PC" because the file is new and not code-signed (signing costs money this project does not have). Choose **More info**, then **Run anyway**. You can also [build it yourself](#build-it-yourself) and read every line first.
 
-Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-fidget-1.0.0-windows-amd64.zip` in PowerShell and compare it with the matching line.
+Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash lumio-fidget-1.0.1-windows-amd64.zip` in PowerShell and compare it with the matching line.
 
 ## Use
 

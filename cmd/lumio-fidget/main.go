@@ -22,7 +22,7 @@ func main() {
 	var (
 		showVersion = flag.Bool("version", false, "print the version and exit")
 		scale       = flag.Float64("scale", 0, "size override (0.8 small, 1 medium, 1.4 large)")
-		skinKey     = flag.String("theme", "", "colour style to start with (candy, matcha, grape, mono)")
+		skinKey     = flag.String("theme", "", "colour style to start with (candy, matcha, spice, mono)")
 		selftest    = flag.Bool("selftest", false, "run a short self-test of the board and the overlay, then exit")
 		makeGIF     = flag.Bool("gif", false, "render the demo GIF and colour sheet into assets/ and exit")
 	)
