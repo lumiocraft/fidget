@@ -30,7 +30,9 @@
 
 ## Real screenshot
 
-The running window itself, not a mock-up: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner. The window is transparent, so it is shown on a plain dark backdrop.
+<p align="center"><img src="assets/real-window.png" alt="Real capture of the lumio-fidget window from the Windows CI runner" width="388"></p>
+
+The running window itself, not a mock-up: this is the pixel buffer the app hands to Windows, saved by the CI run on a Windows runner, cropped to the window content.
 
 
 ## What it does
