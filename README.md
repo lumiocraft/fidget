@@ -85,7 +85,7 @@ Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash 
 
 Most desktop toys are pets that walk around by themselves. Sometimes you just want something to fidget with while you think. Fidget is a pop-it on your desktop: small, quiet, and only reacts when you touch it.
 
-More from Lumio: [PawPal](https://github.com/lumiocraft/lumio-pawpal) (a cat that follows your cursor), [Squish](https://github.com/lumiocraft/lumio-squish) (a blob you can throw), [Perch](https://github.com/lumiocraft/lumio-perch) (a bird on your active window) and [Ripple](https://github.com/lumiocraft/lumio-ripple) (click effects).
+More from the same author: [PawPal](https://github.com/lumiocraft/pawpal) (a cat that follows your cursor), [Squish](https://github.com/lumiocraft/squish) (a blob you can throw), [Perch](https://github.com/lumiocraft/perch) (a bird on your active window) and [Ripple](https://github.com/lumiocraft/ripple) (click effects).
 
 ## Build it yourself
 
@@ -118,10 +118,3 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/fid
 ## License
 
 MIT, see [LICENSE](LICENSE). The art is original, drawn in code by this project.
-
-<p align="center">
-  Made by <b>Lumio</b>: small, cute things for your desktop.<br>
-  <a href="https://payhip.com/lumiodigitalshop">Payhip</a> &middot;
-  <a href="https://www.redbubble.com/people/LumioDesignsCo/shop">Redbubble</a> &middot;
-  <a href="https://ko-fi.com/lumiostudio">Ko-fi</a>
-</p>

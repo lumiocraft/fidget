@@ -654,7 +654,7 @@ func (a *app) showMenu() {
 		f |= mfChecked
 	}
 	add(menu, f, idAutorun, "Start with Windows")
-	add(menu, mfString, idGitHub, "Lumio on GitHub")
+	add(menu, mfString, idGitHub, "Fidget on GitHub")
 	add(menu, mfSeparator, 0, "")
 	add(menu, mfString, idQuit, "Quit")
 
