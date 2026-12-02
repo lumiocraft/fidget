@@ -1,4 +1,4 @@
-// Command lumio-fidget puts a pop-it board on your Windows desktop: pop the
+// Command fidget puts a pop-it board on your Windows desktop: pop the
 // bubbles, clear the board, watch it reset.
 package main
 
@@ -8,7 +8,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/lumiocraft/lumio-fidget/internal/popit"
+	"github.com/lumiocraft/fidget/internal/popit"
 )
 
 var version = "dev"
@@ -29,7 +29,7 @@ func main() {
 	flag.Parse()
 
 	if *showVersion {
-		fmt.Println("lumio-fidget", version)
+		fmt.Println("fidget", version)
 		return
 	}
 	if *makeGIF {
@@ -49,7 +49,7 @@ func main() {
 		return
 	}
 	if err := runOverlay(version, options{Scale: *scale, Skin: *skinKey}); err != nil {
-		fmt.Fprintln(os.Stderr, "lumio-fidget:", err)
+		fmt.Fprintln(os.Stderr, "fidget:", err)
 		os.Exit(1)
 	}
 }

@@ -19,7 +19,7 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
-	"github.com/lumiocraft/lumio-fidget/internal/popit"
+	"github.com/lumiocraft/fidget/internal/popit"
 )
 
 var (
@@ -127,7 +127,7 @@ const (
 	timerID    = 1
 	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
 	runValue   = "LumioFidget"
-	repoURL    = "https://github.com/lumiocraft/lumio-fidget"
+	repoURL    = "https://github.com/lumiocraft/fidget"
 
 	baseW    = 400.0
 	baseH    = 320.0
@@ -380,7 +380,7 @@ func (a *app) init() error {
 	}
 	hwnd, _, e := pCreateWindowEx.Call(
 		wsExLayered|wsExTopmost|wsExToolWindow|wsExNoActivate,
-		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Lumio Fidget"))), wsPopup,
+		uintptr(unsafe.Pointer(cls)), uintptr(unsafe.Pointer(u16("Fidget"))), wsPopup,
 		0, 0, uintptr(a.w), uintptr(a.h), 0, 0, inst, 0)
 	if hwnd == 0 {
 		return fmt.Errorf("CreateWindowEx: %w", e)
@@ -625,7 +625,7 @@ func (a *app) showMenu() {
 	add := func(m uintptr, flags uintptr, id uintptr, text string) {
 		pAppendMenu.Call(m, flags, id, uintptr(unsafe.Pointer(u16(text))))
 	}
-	add(menu, mfString|mfGrayed, 0, "Lumio Fidget "+a.version)
+	add(menu, mfString|mfGrayed, 0, "Fidget "+a.version)
 	add(menu, mfSeparator, 0, "")
 	for i, s := range popit.Skins {
 		f := uintptr(mfString)
@@ -703,7 +703,7 @@ func (a *app) setScale(scale float64) {
 func (a *app) trayData() notifyIconData {
 	nd := notifyIconData{Hwnd: a.hwnd, ID: 1, Flags: nifMessage | nifIcon | nifTip, CallbackMessage: trayMsg, Icon: a.icon}
 	nd.Size = uint32(unsafe.Sizeof(nd))
-	tip, _ := windows.UTF16FromString("Lumio Fidget")
+	tip, _ := windows.UTF16FromString("Fidget")
 	copy(nd.Tip[:], tip)
 	return nd
 }

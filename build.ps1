@@ -6,11 +6,11 @@ go test ./...
 New-Item -ItemType Directory -Force dist | Out-Null
 foreach ($arch in 'amd64','arm64') {
   $env:GOOS = 'windows'; $env:GOARCH = $arch
-  go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$v" -o "dist/lumio-fidget.exe" ./cmd/lumio-fidget
-  $dir = "dist/lumio-fidget-$v-windows-$arch"
+  go build -trimpath -ldflags "-s -w -H=windowsgui -X main.version=$v" -o "dist/fidget.exe" ./cmd/fidget
+  $dir = "dist/fidget-$v-windows-$arch"
   New-Item -ItemType Directory -Force $dir | Out-Null
-  Move-Item -Force dist/lumio-fidget.exe "$dir/lumio-fidget.exe"
+  Move-Item -Force dist/fidget.exe "$dir/fidget.exe"
   Copy-Item README.md, LICENSE $dir
-  Compress-Archive -Force -Path "$dir/*" -DestinationPath "dist/lumio-fidget-$v-windows-$arch.zip"
+  Compress-Archive -Force -Path "$dir/*" -DestinationPath "dist/fidget-$v-windows-$arch.zip"
 }
-Write-Host "Built dist/lumio-fidget-$v-windows-amd64.zip and arm64.zip"
+Write-Host "Built dist/fidget-$v-windows-amd64.zip and arm64.zip"
