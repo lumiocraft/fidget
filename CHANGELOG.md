@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Commit history was rewritten so every commit has a single author identity. No code changes.
 - Settings folder, startup entry and internal names no longer carry the Lumio prefix. Existing settings and the startup entry are copied once on first start (never overwritten, old copy left in place).
 
 ## 1.0.1 - 2026-12-01
