@@ -79,7 +79,7 @@ Every release has a `SHA256SUMS.txt`. To check your download, run `Get-FileHash 
 
 - **No network code at all.** The exe makes no connections and sends nothing anywhere.
 - **No keyboard hook, no screen capture.** It reads the cursor position and nothing else.
-- **One config file**, `%AppData%\Lumio\Fidget\config.json`, holding the style, size and where you left the board.
+- **One config file**, `%AppData%\Fidget\config.json`, holding the style, size and where you left the board.
 
 ## Why another desktop toy?
 
@@ -114,6 +114,10 @@ On Windows, `.\build.ps1` builds both architectures and a zip. `go run ./cmd/fid
 - Nobody has watched it on a real desktop yet: it is tested by unit tests and by a real Windows runner in CI (`--selftest` builds the window and runs 200 frames), not by human eyes on a physical PC. If something feels off, please open an issue with your Windows version.
 - It is always on top. Use **Pause** or quit it for full-screen games.
 - No pop sound yet.
+
+## Upgrading from an older version
+
+Versions before this rename kept their settings in `%AppData%\Lumio\Fidget` and a startup entry named `LumioFidget`. On first start the settings are copied to `%AppData%\Fidget` and the startup entry is copied to `Fidget`. Nothing is overwritten and the old settings folder is left in place, so you can delete it once you are happy.
 
 ## License
 

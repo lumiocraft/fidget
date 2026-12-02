@@ -6,8 +6,8 @@ import (
 	"image/draw"
 	"image/gif"
 	"image/png"
-	"sort"
 	"os"
+	"sort"
 )
 
 // Frame renders one demo frame of the board on a light desktop.

@@ -19,6 +19,7 @@ import (
 	"golang.org/x/sys/windows"
 	"golang.org/x/sys/windows/registry"
 
+	"github.com/lumiocraft/fidget/internal/migrate"
 	"github.com/lumiocraft/fidget/internal/popit"
 )
 
@@ -123,11 +124,12 @@ const (
 	idSkinBase = 20
 	idSizeBase = 40
 
-	trayMsg    = wmApp + 1
-	timerID    = 1
-	runKeyPath = `Software\Microsoft\Windows\CurrentVersion\Run`
-	runValue   = "LumioFidget"
-	repoURL    = "https://github.com/lumiocraft/fidget"
+	trayMsg     = wmApp + 1
+	timerID     = 1
+	runKeyPath  = `Software\Microsoft\Windows\CurrentVersion\Run`
+	runValue    = "Fidget"
+	oldRunValue = "LumioFidget"
+	repoURL     = "https://github.com/lumiocraft/fidget"
 
 	baseW    = 400.0
 	baseH    = 320.0
@@ -203,7 +205,7 @@ type Options struct {
 	Skin  string
 }
 
-// Config lives in %AppData%\Lumio\Fidget\config.json.
+// Config lives in %AppData%\Fidget\config.json.
 type Config struct {
 	Skin  string  `json:"skin,omitempty"`
 	Scale float64 `json:"scale,omitempty"`
@@ -247,10 +249,21 @@ func cfgPath() string {
 	if err != nil {
 		dir = os.TempDir()
 	}
+	return filepath.Join(dir, "Fidget", "config.json")
+}
+
+// oldCfgPath is where versions before the rename kept the settings.
+func oldCfgPath() string {
+	dir, err := os.UserConfigDir()
+	if err != nil {
+		dir = os.TempDir()
+	}
 	return filepath.Join(dir, "Lumio", "Fidget", "config.json")
 }
 
 func (a *app) loadConfig() {
+	migrateAutorun()
+	_, _ = migrate.CopyOnce(oldCfgPath(), cfgPath())
 	a.cfg = Config{Scale: 1.0, Skin: popit.Skins[0].Key}
 	if b, err := os.ReadFile(cfgPath()); err == nil {
 		_ = json.Unmarshal(b, &a.cfg)
@@ -296,7 +309,7 @@ func Run(version string, opts Options) error {
 	defer runtime.UnlockOSThread()
 
 	pSetProcessDPIAware.Call()
-	name := u16(`Local\LumioFidgetSingleton`)
+	name := u16(`Local\FidgetSingleton`)
 	h, _, err := pCreateMutex.Call(0, 0, uintptr(unsafe.Pointer(name)))
 	if h == 0 {
 		return fmt.Errorf("mutex: %w", err)
@@ -367,7 +380,7 @@ func (a *app) init() error {
 
 	inst, _, _ := pGetModuleHandle.Call(0)
 	cur, _, _ := pLoadCursor.Call(0, 32649)
-	cls := u16("LumioFidgetWindow")
+	cls := u16("FidgetWindow")
 	wc := wndClassEx{
 		Size:      uint32(unsafe.Sizeof(wndClassEx{})),
 		WndProc:   syscall.NewCallback(wndProc),
@@ -612,9 +625,11 @@ func (a *app) setAutorun(on bool) {
 	if on {
 		if exe, err := os.Executable(); err == nil {
 			_ = k.SetStringValue(runValue, `"`+exe+`"`)
+			_ = k.DeleteValue(oldRunValue)
 		}
 	} else {
 		_ = k.DeleteValue(runValue)
+		_ = k.DeleteValue(oldRunValue)
 	}
 }
 
@@ -765,4 +780,19 @@ func abs(v float64) float64 {
 		return -v
 	}
 	return v
+}
+
+// migrateAutorun copies the startup entry of older versions (the old value
+// name) to the new name once. It never overwrites the new value and leaves
+// the old one in place; switching Start with Windows off or on removes it.
+func migrateAutorun() {
+	k, err := registry.OpenKey(registry.CURRENT_USER, runKeyPath, registry.QUERY_VALUE|registry.SET_VALUE)
+	if err != nil {
+		return
+	}
+	defer k.Close()
+	_, _ = migrate.CopyValueOnce(
+		func(n string) (string, bool) { v, _, err := k.GetStringValue(n); return v, err == nil },
+		func(n, v string) error { return k.SetStringValue(n, v) },
+		oldRunValue, runValue)
 }
