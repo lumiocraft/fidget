@@ -122,3 +122,7 @@ Versions before this rename kept their settings in `%AppData%\Lumio\Fidget` and 
 ## License
 
 MIT, see [LICENSE](LICENSE). The art is original, drawn in code by this project.
+
+---
+
+Made by Lumiocraft - https://github.com/lumiocraft
